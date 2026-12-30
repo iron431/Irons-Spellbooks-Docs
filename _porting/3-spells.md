@@ -7,11 +7,11 @@ order: 3
 
 Run the [port script](/porting-4.0/1-project-setup/#run-the-port-script) first if you haven't. For the package of any class on this page, see [Packages](/porting-4.0/renames/#packages).
 
-Your spell still extends `AbstractSpell`, which now extends Skillcasting's `AbstractSkill`. `AbstractSkill` runs the cast: timing, sounds, animations, cooldown, and recasts. `AbstractSpell` adds the magic: mana, spell power, schools, and learning.
+`AbstractSpell` now extends Skillcasting's `AbstractSkill`. `AbstractSkill` runs the cast, including its timing, sounds, animations, cooldown, and recasts. `AbstractSpell` adds mana, spell power, schools, and learning.
 
-3.x passed `spellLevel, entity, castSource, playerMagicData` to every method. 4.0 passes a `CastContext`.
+The 3.0 API passed `spellLevel, entity, castSource, playerMagicData` to every method. 4.0 passes a `CastContext`.
 
-Damage, range, radius, duration, and the like are calculated once, in `buildContextComponents`, and stored on the context as components. `onCast` and the tooltip both read them from there, so an event or an item that changes a spell's damage changes it everywhere.
+`buildContextComponents` is where you calculate damage, range, radius, duration, and the like, and store them on the context as components. Read them from there in both `onCast` and the tooltip. If an event or an item changes the damage, the tooltip will still be right.
 
 ## Firebolt, before and after
 
@@ -129,7 +129,7 @@ Declare the field as a `DeferredHolder`, not a `Supplier`. Most 4.0 methods that
 
 Use one of these before you register your own.
 
-`SkillcastingComponentTypes` has everything that any kind of cast could use:
+`SkillcastingComponentTypes` has the ones that any cast can use:
 
 | | |
 | --- | --- |
@@ -141,7 +141,7 @@ Use one of these before you register your own.
 | Summons | `SUMMON_COUNT`, `SUMMON_HEALTH`, `SUMMON_ATTACK_DAMAGE` |
 | Shields, roots, and chains | `CONSTRUCT_HEALTH` |
 
-`SpellcastingComponentTypes` has what's specific to Spells 'n Spellbooks:
+`SpellcastingComponentTypes` has the ones that belong to Spells 'n Spellbooks:
 
 | | |
 | --- | --- |

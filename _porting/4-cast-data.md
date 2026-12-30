@@ -5,7 +5,7 @@ order: 4
 
 # Cast data
 
-`ICastData` and `ICastDataSerializable` are gone. A spell that has to remember something between casts, or between ticks of one cast, now registers a component type for it and keeps it on the `CastContext`. There is no `getEmptyCastData`, no `writeToBuffer`, and no NBT code: the component has a codec for saving and a stream codec for syncing.
+Component types replace `ICastData` and `ICastDataSerializable`. If a spell has to remember something between casts, or between ticks of one cast, register a component type for it and keep it on the `CastContext`. The component has a codec for saving and a stream codec for syncing, so you can delete `getEmptyCastData`, `writeToBuffer`, and the NBT code.
 
 ## Check for an existing component first
 
@@ -24,7 +24,7 @@ order: 4
 
 Wall of Fire remembers the points you've placed until the last recast. In 3.x that was a `FireWallData implements ICastDataSerializable`, created by `getEmptyCastData` and passed around in a `RecastInstance`.
 
-**1. Make a plain class or record with a codec.** This replaces `serializeNBT` and `deserializeNBT`.
+First, make a plain class or record with a codec. The codec replaces `serializeNBT` and `deserializeNBT`.
 
 ```java
 public final class FireWallCastComponent {
@@ -39,7 +39,7 @@ public final class FireWallCastComponent {
     public float accumulatedDistance;
 ```
 
-**2. Register a component type for it.** This goes in the same `COMPONENT_TYPES` register as your [school's power component](/porting-4.0/2-attributes-and-schools/#schools).
+Next, register a component type for it. If you have your own school, use the same `COMPONENT_TYPES` register as [its power component](/porting-4.0/2-attributes-and-schools/#schools).
 
 ```java
 public static final DeferredHolder<ComponentType<?>, ComponentType<FireWallCastComponent>> FIRE_WALL_DATA =
@@ -52,7 +52,7 @@ public static final DeferredHolder<ComponentType<?>, ComponentType<FireWallCastC
 - `.persisted(codec)` saves it with an unfinished recast. Without it, the data is gone if the player relogs before recasting.
 - `.synced(streamCodec)` sends it to clients. Leave it out if only the server uses the data.
 
-**3. Set it on the first cast, and read it on the later ones.** Components carry over from one recast to the next.
+Then set it on the first cast, and read it on the later ones. Components carry over from one recast to the next.
 
 ```java
 @Override

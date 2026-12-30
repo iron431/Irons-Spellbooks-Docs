@@ -5,7 +5,7 @@ order: 7
 
 # Imbued items, scrolls, and spellbooks
 
-An item's preset spells used to be filled in by `initializeSpellContainer`. In 4.0 they are a component in the item's `Properties`, set when you register it. `IPresetSpellContainer`, `MagicSwordItem`, `UniqueSpellBook`, and `ImbuableChestplateArmorItem` are gone.
+`initializeSpellContainer` used to fill in an item's preset spells. In 4.0 they are a component in the item's `Properties`, set when you register it. `IPresetSpellContainer`, `MagicSwordItem`, `UniqueSpellBook`, and `ImbuableChestplateArmorItem` are gone.
 
 When you register an item, pass the spell's holder, like `SpellRegistry.COUNTERSPELL_SPELL`. Calling `.get()` on it crashes the game at startup, because items register before spells.
 
@@ -13,7 +13,7 @@ Items that players already have keep their spells. You don't need to convert any
 
 ## Weapons and staves with a spell
 
-Spellbreaker, before and after:
+This is Spellbreaker in both versions:
 
 ```java
 // 3.x

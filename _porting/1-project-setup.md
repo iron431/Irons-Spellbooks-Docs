@@ -7,7 +7,7 @@ order: 1
 
 ## Run the port script
 
-1. Commit your 3.x code, so you can review what the script changes.
+1. Commit your code, so you can review what the script changes.
 2. Copy [port-to-4.gradle](/porting-4.0/port-to-4.gradle) into your project folder, next to `gradlew`.
 3. Run it:
 
@@ -17,7 +17,7 @@ order: 1
 
 4. Look over the result with `git diff`, then delete `port-to-4.gradle`.
 
-It only edits files under `src`. It fixes the imports of every class that moved, renames the attributes that moved (in Java and JSON), and moves spell tags to their new folder. Any `io.redspace.ironsspellbooks.api` import that's left is a class that was replaced by something different. Look it up in [Renames](/porting-4.0/renames/).
+The script only edits files under `src`. It fixes the imports of every class that moved, renames the attributes that moved (in Java and JSON), and moves spell tags to their new folder. Any `io.redspace.ironsspellbooks.api` import that's left is a class that was replaced by something different. Look it up in [Renames](/porting-4.0/renames/).
 
 ## Gradle
 
@@ -41,7 +41,7 @@ dependencies {
 }
 ```
 
-Other addons built for 3.x crash next to 4.0. If you have one as a runtime dependency, make it `compileOnly` until it is ported.
+Other addons built for the 3.0 API crash next to 4.0. If you have one as a runtime dependency, make it `compileOnly` until it is ported.
 
 ## neoforge.mods.toml
 
@@ -61,7 +61,7 @@ Other addons built for 3.x crash next to 4.0. If you have one as a runtime depen
     side = "BOTH"
 ```
 
-If your published 3.x version has no upper limit on `irons_spellbooks`, players can install it with 4.0 and crash. A last 3.x release with the range `[1.21.1-3.16.0,1.21.1-4.0.0-alpha)` prevents that.
+Check the version you have published too. If it has no upper limit on `irons_spellbooks`, players can install it with 4.0 and crash. A last 3.x release with the range `[1.21.1-3.16.0,1.21.1-4.0.0-alpha)` prevents that.
 
 ## Porting a large addon in pieces
 

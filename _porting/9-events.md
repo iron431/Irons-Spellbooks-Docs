@@ -5,7 +5,7 @@ order: 9
 
 # Events
 
-Events about casting are Skillcasting's, in `io.redspace.skillcasting.event`. Events about mana, healing, and spellbooks are Spells 'n Spellbooks', in `io.redspace.ironsspellbooks.events`.
+`io.redspace.skillcasting.event` has the events about casting. `io.redspace.ironsspellbooks.events` has the ones about mana, healing, and spellbooks.
 
 | 3.x | 4.0 |
 | --- | --- |
@@ -21,7 +21,7 @@ Events about casting are Skillcasting's, in `io.redspace.skillcasting.event`. Ev
 | `SpellSelectionManager.SpellSelectionEvent` | `GatherSkillSelectionEvent` |
 | `ChangeManaEvent`, `SpellHealEvent`, `InscribeSpellEvent`, `SpellTeleportEvent` | Same names, changes below |
 
-**Cast events fire for mobs and dispensers too.** In 3.x they were only for players. If yours is about players, check for it:
+Cast events fire for mobs and dispensers too. In 3.x they were only for players, so if yours is about players, check for one:
 
 ```java
 @SubscribeEvent
@@ -34,7 +34,7 @@ public static void onPreCast(SkillCastEvent.PreCast event) {
 
 ## Changing a spell's level, damage, or mana cost
 
-You change these when the `CastContext` is built, not when the spell is cast. Tooltips and mana checks then show the changed value too.
+`BuildCastContextEvent` lets you change these while the `CastContext` is being built, before the spell is cast. Tooltips and mana checks then use the changed value too.
 
 ```java
 @SubscribeEvent

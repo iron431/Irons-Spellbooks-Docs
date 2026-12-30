@@ -5,10 +5,10 @@ order: 10
 
 # Mana, cooldowns, and client data
 
-`MagicData` is split in two, along the same line as the mods:
+`MagicData` is split in two:
 
-- `MagicData.get(entity)`, from Spells 'n Spellbooks, has the magic: mana and learned spells. It replaces `getPlayerMagicData`.
-- `SkillcastingData.get(entity)`, from Skillcasting, has the casting: the current cast, cooldowns, recasts, and the spell bar.
+- `MagicData.get(entity)`, from Spells 'n Spellbooks, has mana and learned spells. It replaces `getPlayerMagicData`.
+- `SkillcastingData.get(entity)`, from Skillcasting, has the current cast, cooldowns, recasts, and the spell bar.
 
 Both work on the client and the server, so `ClientMagicData` is gone.
 
@@ -37,7 +37,7 @@ SkillcastingData.get(player).cooldowns().addCooldown(SpellRegistry.FIREBOLT_SPEL
 SkillcastingManager.syncCooldowns(CasterRef.entity(player));
 ```
 
-To take one off, use `removeCooldown(spell)`. The client doesn't see either change without the sync call. This replaces `MagicHelper.MAGIC_MANAGER.addCooldown`.
+`removeCooldown(spell)` takes one off. The client doesn't see either change without the sync call. This replaces `MagicHelper.MAGIC_MANAGER.addCooldown`.
 
 ## Learned spells
 
@@ -46,7 +46,7 @@ MagicData.get(player).getLearnedSpellData().add(spell);
 player.syncData(DataAttachmentRegistry.MAGIC_DATA);
 ```
 
-To check: `spell.isLearned(player)`.
+`spell.isLearned(player)` tells you whether a player has learned a spell.
 
 ## Reading a cast
 
@@ -67,9 +67,11 @@ This replaces both `ClientMagicData` and the server's `MagicData` getters. `data
 
 ## Client effects and animations
 
-- Particles on every tick of a cast: `createClientTicker`, as in [Cone](/porting-4.0/5-spell-archetypes/#cone).
-- Something rendered in the caster's hand or in the world during a cast: `createLevelRenderable`, returning `LevelRenderable.atHand(...)` or `LevelRenderable.inWorld(...)`. This replaces render layers that checked which spell was being cast.
-- Only `.synced` components reach the client.
+`createClientTicker` runs on every tick of a cast, and is where particles go. [Cone](/porting-4.0/5-spell-archetypes/#cone) has a sample.
+
+`createLevelRenderable` renders something during a cast. Return `LevelRenderable.atHand(...)` for the caster's hand or `LevelRenderable.inWorld(...)` for the world. It replaces render layers that checked which spell was being cast.
+
+Only `.synced` components reach the client.
 
 A custom `AnimationHolder` takes the GeckoLib file that mobs use, and the animation's id:
 
@@ -77,6 +79,6 @@ A custom `AnimationHolder` takes the GeckoLib file that mobs use, and the animat
 new AnimationHolder(YourMod.id("animations/casting.json"), YourMod.id("spin"))
 ```
 
-Whether it loops comes from the animation file, so the `playOnce` argument is gone. Player animation files stay where they are.
+The animation file decides whether it loops, so the `playOnce` argument is gone. Player animation files stay where they are.
 
 Next: [Casting spells from code](/porting-4.0/11-casting-from-code/)

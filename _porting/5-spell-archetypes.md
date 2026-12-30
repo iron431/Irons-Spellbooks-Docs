@@ -50,7 +50,7 @@ projectile.shoot(direction, castContext.getOrDefault(SkillcastingComponentTypes.
 
 ## Target
 
-Slow. `preCastTargetHelper` moved to `SkillcastingUtils` and stores the target on the context.
+This is Slow. `preCastTargetHelper` moved to `SkillcastingUtils` and stores the target on the context.
 
 ```java
 @Override
@@ -82,7 +82,7 @@ The helper takes its range from `CAST_RANGE`. If you don't set it, the range is 
 
 ## Cone
 
-Fire Breath. `AbstractConeProjectile` and `ConePart` are gone: delete the cone entity, its registration, and its renderer. `onCast` runs every 10 ticks, as before, and hits whatever is in the cone.
+This is Fire Breath. `AbstractConeProjectile` and `ConePart` are gone, so delete the cone entity, its registration, and its renderer. `onCast` runs every 10 ticks, as before, and hits whatever is in the cone.
 
 ```java
 @Override
@@ -111,7 +111,7 @@ public Optional<ClientSkillTicker> createClientTicker(CastContext castContext) {
 
 ## Area
 
-Blizzard. `AoeEntity` itself barely changed. Nothing is copied from the context for you, so set each value.
+This is Blizzard. `AoeEntity` itself barely changed. It doesn't copy anything from the context for you, so set each value.
 
 ```java
 @Override
@@ -133,7 +133,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 ## Recast
 
-Eldritch Blast. Say how many casts and how long the player has for each. Delete everything in `onCast` that made a `RecastInstance` or called `addRecast`.
+This is Eldritch Blast. `RecastConfig` takes the number of casts, and how many ticks the player has for each. Delete everything in `onCast` that made a `RecastInstance` or called `addRecast`.
 
 ```java
 @Override
@@ -143,15 +143,15 @@ public Optional<RecastConfig> provideRecastConfig(CastContext castContext) {
 ```
 
 - The count includes the first cast, as in 3.x.
-- To tell the first cast from the later ones: `castContext.getSkillcastingData().recasts().hasRecast(this)` is false on the first.
+- `castContext.getSkillcastingData().recasts().hasRecast(this)` is false on the first cast and true on the later ones.
 - `onRecastFinished(castContext, result)` no longer has to start the cooldown. To skip the cooldown, set `SkillcastingComponentTypes.IGNORE_COOLDOWN` to `Unit.INSTANCE` in there.
-- **Later casts reuse the components of the first cast**: same damage, same cast time, same target. To change one for a later cast, do it in `checkPreCastConditions`. To pick a new target each time, call `castContext.remove(SkillcastingComponentTypes.TARGETED_ENTITIES)` before the target helper.
+- Later casts reuse the components of the first cast, so the damage, cast time, and target stay the same. To change one for a later cast, do it in `checkPreCastConditions`. To pick a new target each time, call `castContext.remove(SkillcastingComponentTypes.TARGETED_ENTITIES)` before the target helper.
 
 If your recast stored data of its own, see [Cast data](/porting-4.0/4-cast-data/).
 
 ## Self buff
 
-Evasion. This is one of the few spells that needs the caster as a `LivingEntity`.
+This is Evasion, one of the few spells that need the caster as a `LivingEntity`.
 
 ```java
 @Override
@@ -172,7 +172,7 @@ public AnimationHolder provideCastFinishAnimation(CastContext castContext) {
 
 ## Heal
 
-Heal. `SpellHealEvent` takes the spell in place of its school, and other mods can change the amount, so heal by what the event returns.
+This is the Heal spell. `SpellHealEvent` takes the spell in place of its school, and other mods can change the amount, so heal by what the event returns.
 
 ```java
 @Override
@@ -185,11 +185,11 @@ public void onCast(ServerLevel level, CastContext castContext) {
 }
 ```
 
-To check who a healing spell may target, `Utils.shouldHealEntity(healer, target)` is now `Allyship.canHeal(healer, target)`.
+`Allyship.canHeal(healer, target)` replaces `Utils.shouldHealEntity(healer, target)`, and checks who a healing spell may target.
 
 ## Teleport
 
-Teleport. `TeleportData` is now `TARGET_POSITION`. It's only set when something chose the destination ahead of time, such as a mob.
+This is the Teleport spell. `TeleportData` is now `TARGET_POSITION`. It's only set when something chose the destination ahead of time, such as a mob.
 
 ```java
 @Override

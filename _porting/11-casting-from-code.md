@@ -14,14 +14,13 @@ Don't call `spell.onCast(...)` yourself. Pick the call that matches who is casti
 | A mob | `SkillcastingManager.initiateMobCast(mob, spell, level, null)` |
 | A proc, trap, or block, for free | `SkillcastingManager.castAt(...)` |
 
-Two things to watch:
+Pass the spell's plain level. `getLevelFor` is gone, because level bonuses are added when the `CastContext` is built.
 
-- Pass the spell's plain level. `getLevelFor` is gone, because level bonuses are added when the `CastContext` is built.
-- `SkillcastingManager.initiateCast` looks like the 3.x method but skips the mana, cooldown, and learning checks. For players you want `attemptInitiateCast`.
+`SkillcastingManager.initiateCast` looks like the 3.x method but skips the mana, cooldown, and learning checks. Use `attemptInitiateCast` for players.
 
 ## Procs
 
-Cast from a point in the world, with the player as the owner. It costs nothing, starts no cooldown, and doesn't interrupt what they're casting:
+`castAt` casts from a point in the world. Here the player is the owner. It costs nothing, starts no cooldown, and doesn't interrupt what they're casting:
 
 ```java
 SkillcastingManager.castAt(level, player.getEyePosition(), player.getLookAngle(), SpellRegistry.FIREBOLT_SPELL, 3,
@@ -30,7 +29,7 @@ SkillcastingManager.castAt(level, player.getEyePosition(), player.getLookAngle()
 
 ## CastSource
 
-`CastSource` is a record now: what kind of source it is, and which slot it came from. The kind decides what the cast costs.
+`CastSource` is a record now, with the kind of source and the slot it came from. The kind decides what the cast costs.
 
 | Source | Cost |
 | --- | --- |
@@ -39,15 +38,15 @@ SkillcastingManager.castAt(level, player.getEyePosition(), player.getLookAngle()
 | `CastSource.of(SpellCastSources.SCROLL, EquipmentSlot.MAINHAND)` | Free, and uses up the scroll |
 | `CastSource.of("yourmod:ability", EquipmentSlot.MAINHAND)` | Mana and cooldown |
 
-How to name them:
+To make your own:
 
-- **Kind:** an id in your own namespace, like `yourmod:ability`. Use the `SpellCastSources` constants only for real scrolls, spellbooks, and imbued items, since they decide the cost.
-- **Slot:** where the item is.
+- The kind is an id in your own namespace, like `yourmod:ability`. Use the `SpellCastSources` constants only for real scrolls, spellbooks, and imbued items, since they decide the cost.
+- The slot is where the item is.
   - Vanilla slots: pass the `EquipmentSlot`.
   - Curios: the slot id and index, like `ring_0`. The spellbook slot is `Curios.SPELLBOOK_SLOT`.
   - Not an item: leave it empty, `""`. For a source you [add to the spell bar](/porting-4.0/9-events/#adding-spells-to-the-spell-bar), repeat the id of the kind, because the bar tells sources apart by slot. Don't borrow a vanilla slot, because swapping the item in it interrupts the cast.
 
-To compare one: `castSource.isType(SpellCastSources.SCROLL)`. `CastSource.MOB` and `CastSource.NONE` are `CastSource.EMPTY`.
+`castSource.isType(SpellCastSources.SCROLL)` checks the kind. `CastSource.EMPTY` replaces `CastSource.MOB` and `CastSource.NONE`.
 
 ## Canceling
 

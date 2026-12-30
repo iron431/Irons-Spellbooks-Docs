@@ -6,9 +6,9 @@ lookup: true
 
 # Behavior changes
 
-All of this compiles without an error and acts differently from 3.x.
+Everything on this page compiles without an error but acts differently from the 3.0 API.
 
-**Spells**
+## Spells
 
 - Overriding a method without calling `super` can drop the mana cost, spell power, sounds, or animations. [Always call `super`](/porting-4.0/3-spells/#always-call-super)
 - A target spell without `CAST_RANGE` has a range of 0. [Target](/porting-4.0/5-spell-archetypes/#target)
@@ -21,9 +21,9 @@ All of this compiles without an error and acts differently from 3.x.
 - `castContext.getXRot()` and `getYRot()` are in radians.
 - Cast data without `.persisted(...)` is lost when a player relogs mid-recast. [Cast data](/porting-4.0/4-cast-data/)
 
-**Everything else**
+## Everything else
 
-- JSON and config files with the old attribute ids. [Attributes](/porting-4.0/2-attributes-and-schools/#attributes)
+- JSON and config files that still have the 3.x attribute ids don't work. [Attributes](/porting-4.0/2-attributes-and-schools/#attributes)
 - `setMana` doesn't fire `ChangeManaEvent`. [Mana](/porting-4.0/10-magic-data/#mana)
 - Cast events fire for mobs and dispensers. [Events](/porting-4.0/9-events/)
 - `SpellHealEvent.getEntity()` is the healed entity, not the caster. [Events](/porting-4.0/9-events/#events-that-changed)

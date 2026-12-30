@@ -6,7 +6,7 @@ lookup: true
 
 # Renames
 
-**Errors about `io.redspace.ironsspellbooks.api`?** Run the [port script](/porting-4.0/1-project-setup/#run-the-port-script) before you fix anything by hand. It does all the plain moves, and this page only lists what's left after it.
+If your errors are about `io.redspace.ironsspellbooks.api`, run the [port script](/porting-4.0/1-project-setup/#run-the-port-script) before you fix anything by hand. It does all the plain moves, and this page only lists what's left after it.
 
 Search for the name in your compile error. For the package of a 4.0 class, see [Packages](#packages).
 
@@ -73,7 +73,7 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 
 ## Packages
 
-The casting flow is in `io.redspace.skillcasting`:
+`io.redspace.skillcasting` has the casting classes:
 
 | Package | Classes |
 | --- | --- |
@@ -92,7 +92,7 @@ The casting flow is in `io.redspace.skillcasting`:
 | `.summon` | `ISummon`, `SummonHelper`, `SummonManager` |
 | `.util` | `RaycastBuilder`, `SkillcastingUtils` |
 
-The magic is in `io.redspace.ironsspellbooks`:
+`io.redspace.ironsspellbooks` has the rest:
 
 | Package | Classes |
 | --- | --- |
@@ -105,4 +105,4 @@ The magic is in `io.redspace.ironsspellbooks`:
 | `.registries` | `AttributeRegistry`, `ComponentRegistry`, `DataAttachmentRegistry`, `SchoolRegistry`, `SpellRegistry` |
 | `.spells` | `AbstractSpell`, `SchoolType`, `SpellAnimations`, `SpellcastingComponentTypes`, `SpellCastSources`, `SpellDamageSource` |
 
-Not here? Find the built-in spell, mob, or item closest to yours and compare the two versions of it: [3.x](https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/v1.21.1-3.16.5/src/main/java/io/redspace/ironsspellbooks), [4.0](https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/1.21/src/main/java/io/redspace/ironsspellbooks).
+If a class isn't here, find the built-in spell, mob, or item closest to yours and compare the two versions of it: [3.x](https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/v1.21.1-3.16.5/src/main/java/io/redspace/ironsspellbooks), [4.0](https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/1.21/src/main/java/io/redspace/ironsspellbooks).

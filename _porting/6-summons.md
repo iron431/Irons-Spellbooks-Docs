@@ -5,11 +5,11 @@ order: 6
 
 # Summons
 
-If you already ported to the 3.14 `SummonManager`, this is mostly deleting code. The recast, the dismissing, and the cooldown are handled for you.
+If you already ported to the 3.14 `SummonManager`, this is mostly deleting code. The recast, the dismissing, and the cooldown all happen on their own now.
 
 ## The spell
 
-Summon Vex:
+This is Summon Vex:
 
 ```java
 @Override
@@ -47,7 +47,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 ## The mob
 
-`IMagicSummon` is now two interfaces: `ISummon` and `AntiMagicSusceptible`. You want both. Without `AntiMagicSusceptible`, Counterspell does nothing to it.
+`IMagicSummon` is now two interfaces, `ISummon` and `AntiMagicSusceptible`. You want both. Without `AntiMagicSusceptible`, Counterspell does nothing to it.
 
 ```java
 public class SummonedVex extends Vex implements ISummon, AntiMagicSusceptible {
@@ -91,6 +91,6 @@ These moved from `SummonManager` to `SummonHelper`:
 | `SummonHelper.isSummon(mob)` | Whether it has an owner |
 | `SummonHelper.isOwnedBy(mob, CasterId.entity(player))` | Whether this player owns it |
 
-If your addon tracks ownership its own way, keep doing that, and don't call `SummonManager.setOwner` on those mobs. It makes Skillcasting manage them: they leave the world with their owner, expire, and can't change dimension.
+If you track ownership your own way, keep doing that, and don't call `SummonManager.setOwner` on those mobs. Skillcasting would start managing them, so they would leave the world with their owner, expire, and not be able to change dimension.
 
 Next: [Imbued items, scrolls, and spellbooks](/porting-4.0/7-items/)

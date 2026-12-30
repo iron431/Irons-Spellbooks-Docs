@@ -7,7 +7,7 @@ order: 2
 
 ## Attributes
 
-These four are part of the casting flow, so they belong to Skillcasting now. Mana, spell power, and spell resistance are magic, so those attributes stayed in Spells 'n Spellbooks' `AttributeRegistry`.
+Skillcasting has these four attributes now. Spells 'n Spellbooks' `AttributeRegistry` still has the ones for mana, spell power, and spell resistance.
 
 | 3.x | 4.0 | Id |
 | --- | --- | --- |
@@ -20,11 +20,11 @@ These four are part of the casting flow, so they belong to Skillcasting now. Man
 
 **Handwritten JSON breaks without a compile error.** Any file that uses one of these ids by name has to change: Apotheosis gems, Iron's Gems 'n Jewelry materials, Tetra materials, upgrade orbs, recipes, loot tables. The port script fixes the ones in `src`. It can't reach datapacks you ship separately or config files your players already have.
 
-For your own attributes, use NeoForge's `PercentageAttribute` where you had `MagicPercentAttribute`, and vanilla's `RangedAttribute` where you had `MagicRangedAttribute`.
+NeoForge's `PercentageAttribute` replaces `MagicPercentAttribute`, and vanilla's `RangedAttribute` replaces `MagicRangedAttribute`.
 
 ## Schools
 
-`SchoolType` has a builder. The fire school, before and after:
+`SchoolType` has a builder now. This is the fire school in both versions:
 
 ```java
 // 3.x
@@ -52,7 +52,7 @@ public static final DeferredHolder<SchoolType, SchoolType> FIRE = SCHOOLS.regist
         .build());
 ```
 
-`powerComponent` is the new part. A cast stores the caster's school power on its `CastContext`, and each school needs its own component to store it in. Register one for yours:
+`powerComponent` is new. A cast stores the caster's school power on its `CastContext`, and each school needs its own component to store it in. Register one for your school:
 
 ```java
 public static final DeferredRegister<ComponentType<?>> COMPONENT_TYPES =
@@ -67,7 +67,7 @@ public static final DeferredHolder<ComponentType<?>, ComponentType<Float>> FIRE_
 
 `ComponentType` here is `io.redspace.skillcasting.component.ComponentType`, not vanilla's `DataComponentType`. Register `COMPONENT_TYPES` on your mod event bus like any other deferred register.
 
-The two booleans at the end of the 3.x constructor are now `.requiresLearning()` and `.noLooting()`.
+`.requiresLearning()` and `.noLooting()` replace the two booleans at the end of the 3.x constructor.
 
 `SchoolType` can't be extended anymore. If you overrode `getPowerFor`, override `getSpellPowerMultiplier(castContext)` in your spells instead.
 
