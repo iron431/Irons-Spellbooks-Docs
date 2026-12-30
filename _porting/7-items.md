@@ -11,7 +11,7 @@ When you register an item, pass the spell's holder, like `SpellRegistry.COUNTERS
 
 Items that players already have keep their spells. You don't need to convert anything.
 
-## Weapons and staves with a spell
+## Weapons with a spell
 
 This is Spellbreaker in both versions:
 
@@ -29,9 +29,7 @@ new ExtendedSwordItem(ExtendedWeaponTier.SPELLBREAKER, ExtendedSwordItem.imbued(
         new SkillData(SpellRegistry.COUNTERSPELL_SPELL, 1)))
 ```
 
-`ExtendedSwordItem.imbued` works on the properties of any item you cast from your hand, including a `StaffItem`. For a spell that players can't replace, use `new SkillData(spell, level, true)`.
-
-A staff without a spell only changes if it uses one of the [attributes that moved](/porting-4.0/2-attributes-and-schools/#attributes).
+`ExtendedSwordItem.imbued` works on the properties of any item you cast from your hand. To create a locked `SkillData`, which players can't replace, use `new SkillData(spell, level, true)`.
 
 ## Armor and curios
 
@@ -72,7 +70,17 @@ public class EvokerSpellBook extends SpellBook {
 
 ## Reading and changing the spells on a stack
 
-`ISpellContainer` is split in three, one for each kind of item: `SpellbookContainer`, `ScrollContainer`, and `ImbuedContainer`. All three have `has`, `get`, and `set`.
+`ISpellContainer` is now `ISkillContainer`, and its subclasses are typed. Each kind of item has its own component, and its own class with static helpers to read and change it:
+
+| Item | Static helpers | What `get` returns |
+| --- | --- | --- |
+| Imbued item | `ImbuedContainer` | `ImbuedContainer` |
+| Spellbook | `SpellbookContainer` | `SpellbookSkillContainer` |
+| Scroll | `ScrollContainer` | `SkillContainer` |
+
+All three have `has(stack)`, `get(stack)`, and `set(stack, container)`. For a scroll, `ScrollContainer.getScrollData(stack)` goes straight to its spell and level.
+
+This adds a spell to an imbued item:
 
 ```java
 if (ImbuedContainer.has(stack)) {
@@ -95,6 +103,6 @@ if (ImbuedContainer.has(stack)) {
 | `spellData.getSpell()` | `skillData.getSkill()`. It returns an `AbstractSkill`, so check `instanceof AbstractSpell` before asking for a school or rarity |
 | `spellData.getDisplayName()` | `skillData.getSkill().getDisplayName(player)` |
 
-Read stacks with these classes, never with `stack.get(ComponentRegistry...)`. An item from a 3.x world is converted the first time one of them reads it.
+`has` and `get` also convert items from a 3.x world. `stack.get(ComponentRegistry.IMBUED_SPELL_CONTAINER)` doesn't, so it can return null for an item that has a spell.
 
 Next: [Casting mobs](/porting-4.0/8-casting-mobs/)

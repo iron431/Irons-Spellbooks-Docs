@@ -7,17 +7,16 @@ order: 5
 
 Find the one closest to your spell. Each sample is a built-in spell cut down to the methods that changed.
 
-- [Projectile](#projectile)
-- [Target](#target)
-- [Cone](#cone)
-- [Area](#area)
-- [Recast](#recast)
-- [Self buff](#self-buff)
-- [Heal](#heal)
-- [Teleport](#teleport)
-- [Long casts that tick](#long-casts-that-tick)
+- [Projectile spells](#projectile-spells)
+- [Targeted spells](#targeted-spells)
+- [Cone spells](#cone-spells)
+- [Area spells](#area-spells)
+- [Recast spells](#recast-spells)
+- [Self buff spells](#self-buff-spells)
+- [Healing spells](#healing-spells)
+- [Teleport spells](#teleport-spells)
 
-## Projectile
+## Projectile spells
 
 The spell itself is [Firebolt](/porting-4.0/3-spells/#firebolt-before-and-after). In your `AbstractMagicProjectile` class:
 
@@ -48,7 +47,9 @@ projectile.applyContext(castContext);
 projectile.shoot(direction, castContext.getOrDefault(SkillcastingComponentTypes.PROJECTILE_SPEED, 1f));
 ```
 
-## Target
+Both methods come from `ISkillProjectile`, which `AbstractMagicProjectile` implements. If your projectile extends something else, such as an arrow, implement `ISkillProjectile` on it. You write the getters and setters, and `applyContext` and `shootFromContext` work the same.
+
+## Targeted spells
 
 This is Slow. `preCastTargetHelper` moved to `SkillcastingUtils` and stores the target on the context.
 
@@ -80,7 +81,7 @@ The helper takes its range from `CAST_RANGE`. If you don't set it, the range is 
 
 `DamageSources.isFriendlyFireBetween(a, b)` is now `!Allyship.canHurt(a, b)`. Mind the `!`.
 
-## Cone
+## Cone spells
 
 This is Fire Breath. `AbstractConeProjectile` and `ConePart` are gone, so delete the cone entity, its registration, and its renderer. `onCast` runs every 10 ticks, as before, and hits whatever is in the cone.
 
@@ -109,7 +110,7 @@ public Optional<ClientSkillTicker> createClientTicker(CastContext castContext) {
 }
 ```
 
-## Area
+## Area spells
 
 This is Blizzard. `AoeEntity` itself barely changed. It doesn't copy anything from the context for you, so set each value.
 
@@ -131,7 +132,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 `fromCast` uses `CAST_RANGE` as its distance. In the `AoeEntity`, the damage source is `yourSpell.getDamageSource(level(), this, getOwner())`.
 
-## Recast
+## Recast spells
 
 This is Eldritch Blast. `RecastConfig` takes the number of casts, and how many ticks the player has for each. Delete everything in `onCast` that made a `RecastInstance` or called `addRecast`.
 
@@ -149,7 +150,7 @@ public Optional<RecastConfig> provideRecastConfig(CastContext castContext) {
 
 If your recast stored data of its own, see [Cast data](/porting-4.0/4-cast-data/).
 
-## Self buff
+## Self buff spells
 
 This is Evasion, one of the few spells that need the caster as a `LivingEntity`.
 
@@ -170,7 +171,7 @@ public AnimationHolder provideCastFinishAnimation(CastContext castContext) {
 }
 ```
 
-## Heal
+## Healing spells
 
 This is the Heal spell. `SpellHealEvent` takes the spell in place of its school, and other mods can change the amount, so heal by what the event returns.
 
@@ -187,7 +188,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 `Allyship.canHeal(healer, target)` replaces `Utils.shouldHealEntity(healer, target)`, and checks who a healing spell may target.
 
-## Teleport
+## Teleport spells
 
 This is the Teleport spell. `TeleportData` is now `TARGET_POSITION`. It's only set when something chose the destination ahead of time, such as a mob.
 
@@ -215,13 +216,5 @@ public void setupAIContext(CastContext castContext, Mob mob) {
 ```
 
 `setupAIContext` replaces the hardcoded teleport handling in `AbstractSpellCastingMob`. Without it, mobs teleport straight at their target.
-
-## Long casts that tick
-
-`onServerCastTick(castContext)` runs every tick of a `LONG` or `CONTINUOUS` cast. The time left moved from `MagicData` to `SkillcastingData`:
-
-```java
-int remaining = castContext.getSkillcastingData().castDurationRemaining(castContext.level().getGameTime());
-```
 
 Next: [Summons](/porting-4.0/6-summons/)

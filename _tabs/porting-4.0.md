@@ -6,11 +6,15 @@ order: 12
 toc: true
 ---
 
+## Read this first
+
 Skillcasting is the casting library that used to be part of Spells 'n Spellbooks. In 4.0 it is its own mod, and you build against both.
 
 Skillcasting starts and stops casts, and takes care of cooldowns, recasts, targeting, summons, the spell bar, and cast animations. Most of its names start with `Skill` or `Cast`. Spells 'n Spellbooks has mana, spell power, schools, learning, scrolls, and spellbooks, plus the data of its own spells, like portals, fire walls, and dig depth. Most of its names start with `Spell` or `Magic`.
 
-`CastContext` is the biggest change. The 3.0 API passed a spell level, an entity, and a `MagicData` to every method. 4.0 passes one `CastContext`, and a spell's damage, range, and duration are stored on it. Most of what a spell does carries over.
+`CastContext` is the biggest change. Every cast gets its own, and it holds everything about that cast: the spell and its level, who or what is casting it, where it comes from and which way it points, and values like damage, range, and duration. The 3.0 API passed a spell level, an entity, and a `MagicData` to every method, and 4.0 passes the `CastContext`. Most of what a spell does carries over.
+
+Many classes and methods were also moved or renamed, and four attributes have new ids. Recasts, summons, casting mobs, and items that hold spells each work differently too.
 
 ## Start with the port script
 
@@ -30,7 +34,7 @@ Skip the pages you don't need.
 2. [Attributes and schools](/porting-4.0/2-attributes-and-schools/)
 3. [Spells](/porting-4.0/3-spells/): `CastContext`, with Firebolt before and after
 4. [Cast data](/porting-4.0/4-cast-data/): what replaces `ICastData`
-5. [Spell archetypes](/porting-4.0/5-spell-archetypes/): projectile, target, cone, area, recast, buff, heal, teleport
+5. [Spell archetypes](/porting-4.0/5-spell-archetypes/): projectile, targeted, cone, area, recast, self buff, healing, and teleport spells
 6. [Summons](/porting-4.0/6-summons/)
 7. [Imbued items, scrolls, and spellbooks](/porting-4.0/7-items/)
 8. [Casting mobs](/porting-4.0/8-casting-mobs/)

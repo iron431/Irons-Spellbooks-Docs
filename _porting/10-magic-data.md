@@ -67,7 +67,7 @@ This replaces both `ClientMagicData` and the server's `MagicData` getters. `data
 
 ## Client effects and animations
 
-`createClientTicker` runs on every tick of a cast, and is where particles go. [Cone](/porting-4.0/5-spell-archetypes/#cone) has a sample.
+`createClientTicker` runs on every tick of a cast, and is where particles go. [Cone spells](/porting-4.0/5-spell-archetypes/#cone-spells) has a sample.
 
 `createLevelRenderable` renders something during a cast. Return `LevelRenderable.atHand(...)` for the caster's hand or `LevelRenderable.inWorld(...)` for the world. It replaces render layers that checked which spell was being cast.
 

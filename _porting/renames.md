@@ -16,7 +16,7 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 
 | 3.x | 4.0 |
 | --- | --- |
-| `AbstractConeProjectile`, `ConePart` | Gone. See [Cone](/porting-4.0/5-spell-archetypes/#cone) |
+| `AbstractConeProjectile`, `ConePart` | Gone. See [Cone spells](/porting-4.0/5-spell-archetypes/#cone-spells) |
 | `ClientMagicData` | `SkillcastingData.get(player)`. See [Reading a cast](/porting-4.0/10-magic-data/#reading-a-cast) |
 | `GeoHumanoidRenderer` | `io.redspace.ironsspellbooks.entity.mobs.HumanoidRenderer` |
 | `ICastData`, `ICastDataSerializable` | A component. See [Cast data](/porting-4.0/4-cast-data/) |
@@ -25,9 +25,9 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 | `ImbuableChestplateArmorItem` | `ExtendedArmorItem.imbuable(properties)`. See [Items](/porting-4.0/7-items/#armor-and-curios) |
 | `IPresetSpellContainer` | A component in the item's properties. See [Items](/porting-4.0/7-items/) |
 | `ISpellbook`, `IScroll` | `instanceof SpellBook`, `instanceof Scroll` |
-| `ISpellContainer`, `SpellContainer` | `SpellbookContainer`, `ScrollContainer`, or `ImbuedContainer`. See [Items](/porting-4.0/7-items/#reading-and-changing-the-spells-on-a-stack) |
+| `ISpellContainer`, `SpellContainer` | `ISkillContainer`, with a typed class for each kind of item. See [Items](/porting-4.0/7-items/#reading-and-changing-the-spells-on-a-stack) |
 | `ItemPropertiesHelper` | `new Item.Properties()` |
-| `MagicSwordItem` | `ExtendedSwordItem.imbued(...)`. See [Items](/porting-4.0/7-items/#weapons-and-staves-with-a-spell) |
+| `MagicSwordItem` | `ExtendedSwordItem.imbued(...)`. See [Items](/porting-4.0/7-items/#weapons-with-a-spell) |
 | `NoneSpell`, `SpellRegistry.none()` | `null` |
 | `PlayerCooldowns` | `SkillcastingData.get(entity).cooldowns()` |
 | `PlayerRecasts` | `SkillcastingData.get(entity).recasts()` |
@@ -66,7 +66,7 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 | `SummonManager.getOwner(mob)` | `SummonHelper.getOwner(mob)` |
 | `SummonManager.getSummons(owner)` | `SummonHelper.getSummons(server, CasterId.entity(owner))` |
 | `SummonManager.initSummon(...)` | `SummonManager.summon(castContext, mob, lifetime)` |
-| `Utils.preCastTargetHelper` | `SkillcastingUtils.preCastTargetHelper`. See [Target](/porting-4.0/5-spell-archetypes/#target) |
+| `Utils.preCastTargetHelper` | `SkillcastingUtils.preCastTargetHelper`. See [Targeted spells](/porting-4.0/5-spell-archetypes/#targeted-spells) |
 | `Utils.raycastForEntity(...)` | `RaycastBuilder.fromCast(castContext, PositionAnchor.CASTING_POSITION)` |
 | `Utils.serverSideCancelCast(player)` | See [Canceling](/porting-4.0/11-casting-from-code/#canceling) |
 | `Utils.shouldHealEntity(healer, target)` | `Allyship.canHeal(healer, target)` |
@@ -84,6 +84,7 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 | `.container` | `ISkillContainer`, `SkillSlot` |
 | `.cooldown` | `CooldownInstance` |
 | `.event` | `BuildCastContextEvent`, `BuildCooldownEvent`, `GatherSkillSelectionEvent`, `SkillCastEvent`, `SummonEvent` |
+| `.projectile` | `ISkillProjectile` |
 | `.recast` | `RecastConfig`, `RecastResult` |
 | `.registry` | `SkillcastingAttributes`, `SkillcastingComponentTypes`, `SkillcastingDataComponents`, `SkillcastingRegistries` |
 | `.relation` | `Allyship` |

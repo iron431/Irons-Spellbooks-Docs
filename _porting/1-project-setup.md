@@ -15,9 +15,16 @@ order: 1
    ./gradlew --init-script port-to-4.gradle portTo4
    ```
 
-4. Look over the result with `git diff`, then delete `port-to-4.gradle`.
+4. Look over the results, then delete `port-to-4.gradle`.
 
-The script only edits files under `src`. It fixes the imports of every class that moved, renames the attributes that moved (in Java and JSON), and moves spell tags to their new folder. Any `io.redspace.ironsspellbooks.api` import that's left is a class that was replaced by something different. Look it up in [Renames](/porting-4.0/renames/).
+The script adds a Gradle task, `portTo4`, that finds and replaces text in the `.java`, `.json`, `.toml`, and `.mcfunction` files under `src`. It doesn't touch your Gradle files or download anything, and it prints the name of every file it edits or moves. These are all the changes it makes:
+
+- In Java, the full name of each class that moved becomes its 4.0 name, from the list at the top of the script. If the class was renamed too, like `SpellData` to `SkillData`, so are its uses in that file. Wildcard imports of the 3.x packages become imports of the 4.0 packages.
+- In Java, `MagicData.getPlayerMagicData(` becomes `MagicData.get(`, and `AnimationHolder.none()` becomes `AnimationHolder.stop()`.
+- The [four attributes that moved](/porting-4.0/2-attributes-and-schools/#attributes) get their new constants in Java, and their new ids in all four file types.
+- Spell tags move from `tags/irons_spellbooks/spells/` to `tags/skillcasting/skills/`, and the `cant_ricochet` entity tag moves to the `skillcasting` namespace.
+
+Any `io.redspace.ironsspellbooks.api` import that's left is a class that was replaced by something different. Look it up in [Renames](/porting-4.0/renames/).
 
 ## Gradle
 
@@ -61,7 +68,7 @@ Other addons built for the 3.0 API crash next to 4.0. If you have one as a runti
     side = "BOTH"
 ```
 
-Check the version you have published too. If it has no upper limit on `irons_spellbooks`, players can install it with 4.0 and crash. A last 3.x release with the range `[1.21.1-3.16.0,1.21.1-4.0.0-alpha)` prevents that.
+Check the version you have published too. If it has no upper limit on `irons_spellbooks`, players can install it with 4.0 and crash. A last 3.x release with the range `[1.21.1-3.16.0,1.21.1-4.0.0-SNAPSHOT)` prevents that.
 
 ## Porting a large addon in pieces
 

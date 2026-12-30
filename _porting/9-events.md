@@ -56,7 +56,7 @@ These run for every tooltip as well as every cast, on both sides. Don't count ca
 ## Events that changed
 
 - `ChangeManaEvent`: `setNewMana(total)` is now `setAmount(change)`, and `getSource()` says why the mana changed.
-- `SpellHealEvent`: `getEntity()` is the entity being healed. It was the caster, who is now `getCaster()`. You can change the amount or cancel it. If you post it yourself, see [Heal](/porting-4.0/5-spell-archetypes/#heal).
+- `SpellHealEvent`: `getEntity()` is the entity being healed. It was the caster, who is now `getCaster()`. You can change the amount or cancel it. If you post it yourself, see [Healing spells](/porting-4.0/5-spell-archetypes/#healing-spells).
 - `InscribeSpellEvent`: `getSpellData()` is `getScrollData()`. To block an inscription, call `setFailureMessage(message)`, which also cancels the event. It fires on the client when the scroll is placed, to show the player your message, and on the server when they press the button.
 
 ## Adding spells to the spell bar

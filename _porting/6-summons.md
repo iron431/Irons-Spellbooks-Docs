@@ -47,7 +47,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 ## The mob
 
-`IMagicSummon` is now two interfaces, `ISummon` and `AntiMagicSusceptible`. You want both. Without `AntiMagicSusceptible`, Counterspell does nothing to it.
+`IMagicSummon` is gone, and split into two interfaces: `ISummon` and `AntiMagicSusceptible`. You want both. Without `AntiMagicSusceptible`, Counterspell does nothing to it.
 
 ```java
 public class SummonedVex extends Vex implements ISummon, AntiMagicSusceptible {
@@ -71,7 +71,7 @@ public class SummonedVex extends Vex implements ISummon, AntiMagicSusceptible {
 
 `onUnSummon` is spelled `onUnsummon` now. `getSummoner()` and your goals stay the same.
 
-Delete these if they only called the helper:
+`SummonManager` takes care of these for every summon now, so you don't call its helpers from your mob anymore. Delete each override that only called the helper:
 
 | Override | 3.x helper |
 | --- | --- |

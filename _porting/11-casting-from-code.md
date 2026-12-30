@@ -5,7 +5,7 @@ order: 11
 
 # Casting spells from code
 
-Don't call `spell.onCast(...)` yourself. Pick the call that matches who is casting:
+Pick the call that matches who is casting:
 
 | Who | Call |
 | --- | --- |

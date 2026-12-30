@@ -257,7 +257,7 @@ public class SpellConfigEvents {
 The porting guide has 4.0 samples for all of these. If you never used the 3.0 API, ignore the parts marked 3.x.
 
 - [Spells](/porting-4.0/3-spells/#common-components): the components to use for damage, range, duration, and the like
-- [Spell archetypes](/porting-4.0/5-spell-archetypes/): samples for [projectile](/porting-4.0/5-spell-archetypes/#projectile), [target](/porting-4.0/5-spell-archetypes/#target), [cone](/porting-4.0/5-spell-archetypes/#cone), [area](/porting-4.0/5-spell-archetypes/#area), [recast](/porting-4.0/5-spell-archetypes/#recast), and [teleport](/porting-4.0/5-spell-archetypes/#teleport) spells
+- [Spell archetypes](/porting-4.0/5-spell-archetypes/): samples for [projectile](/porting-4.0/5-spell-archetypes/#projectile-spells), [target](/porting-4.0/5-spell-archetypes/#targeted-spells), [cone](/porting-4.0/5-spell-archetypes/#cone-spells), [area](/porting-4.0/5-spell-archetypes/#area-spells), [recast](/porting-4.0/5-spell-archetypes/#recast-spells), and [teleport](/porting-4.0/5-spell-archetypes/#teleport-spells) spells
 - [Cast data](/porting-4.0/4-cast-data/): storing your own data on a cast
 - [Summons](/porting-4.0/6-summons/)
 - [Imbued items, scrolls, and spellbooks](/porting-4.0/7-items/)

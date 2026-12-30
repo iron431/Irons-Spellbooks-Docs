@@ -11,18 +11,18 @@ Component types replace `ICastData` and `ICastDataSerializable`. If a spell has 
 
 | 3.x cast data | 4.0 |
 | --- | --- |
-| `TargetEntityCastData`, `MultiTargetEntityCastData` | `TARGETED_ENTITIES`, filled in by [`preCastTargetHelper`](/porting-4.0/5-spell-archetypes/#target) |
+| `TargetEntityCastData`, `MultiTargetEntityCastData` | `TARGETED_ENTITIES`, filled in by [`preCastTargetHelper`](/porting-4.0/5-spell-archetypes/#targeted-spells) |
 | `TargetAreaCastData`, `TargetedTargetAreaCastData` | `TARGET_POSITION` |
 | `TeleportSpell.TeleportData` | `TARGET_POSITION` |
 | `SummonedEntitiesCastData` | Nothing. [`SummonManager.summon`](/porting-4.0/6-summons/) keeps track |
-| `EntityCastData` on a cone | Nothing. [Cones](/porting-4.0/5-spell-archetypes/#cone) have no entity |
-| `EntityCastData` on anything else | `ATTACHED_ENTITIES`, with `SkillcastingUtils.attachToContext(entity, castContext)` |
+| `EntityCastData` on a cone | Nothing. [Cones](/porting-4.0/5-spell-archetypes/#cone-spells) have no entity anymore |
+| `EntityCastData` on anything else | `ATTACHED_ENTITIES`, with the helper `SkillcastingUtils.attachToContext(entity, castContext)` |
 | `CastingMobAimingData` | Nothing. `castContext.direction()` follows the mob's aim |
 | `ImpulseCastData` | Nothing. Set the motion in `onCast`, then `entity.hurtMarked = true` |
 
 ## Your own data: Wall of Fire
 
-Wall of Fire remembers the points you've placed until the last recast. In 3.x that was a `FireWallData implements ICastDataSerializable`, created by `getEmptyCastData` and passed around in a `RecastInstance`.
+Wall of Fire remembers the points you've placed until the last recast. In 3.x that was a `FireWallData implements ICastDataSerializable`, created by `getEmptyCastData` and passed around in a `RecastInstance`. Now the data simply lives in the `CastContext`.
 
 First, make a plain class or record with a codec. The codec replaces `serializeNBT` and `deserializeNBT`.
 
@@ -73,7 +73,7 @@ public void onRecastFinished(CastContext castContext, RecastResult result) {
 }
 ```
 
-`onRecastFinished` gets the same context, so the data is there too. See [Recast](/porting-4.0/5-spell-archetypes/#recast) for the rest.
+`onRecastFinished` gets the same context, so the data is there too. See [Recast spells](/porting-4.0/5-spell-archetypes/#recast-spells) for the rest.
 
 If clients read the data, `set` a new object when it changes. Changing a field on the object that's already there doesn't sync.
 

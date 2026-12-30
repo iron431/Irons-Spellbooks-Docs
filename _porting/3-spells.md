@@ -13,35 +13,46 @@ The 3.0 API passed `spellLevel, entity, castSource, playerMagicData` to every me
 
 `buildContextComponents` is where you calculate damage, range, radius, duration, and the like, and store them on the context as components. Read them from there in both `onCast` and the tooltip. If an event or an item changes the damage, the tooltip will still be right.
 
+Methods named `provide...`, like `provideCooldownTicks`, supply a starting value while the context is being built. Those are the ones to override. Methods named `get...`, like `getManaCost(castContext)`, read the finished value. Those are the ones to call.
+
 ## Firebolt, before and after
 
 ```java
 // 3.x
+
+// Deleted. The id comes from the registry
 @Override
 public ResourceLocation getSpellResource() {
     return spellId;
 }
 
+// Takes a CastContext in 4.0
 @Override
 public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
     return List.of(Component.translatable("ui.irons_spellbooks.damage", Utils.stringTruncation(getDamage(spellLevel, caster), 2)));
 }
 
+// Takes a ServerLevel and a CastContext in 4.0
 @Override
 public void onCast(Level world, int spellLevel, LivingEntity entity, CastSource castSource, MagicData playerMagicData) {
     FireboltProjectile firebolt = new FireboltProjectile(world, entity);
     firebolt.setPos(entity.position().add(0, entity.getEyeHeight() - firebolt.getBoundingBox().getYsize() * .5f, 0));
+    // Becomes shootFromContext
     firebolt.shoot(entity.getLookAngle());
+    // Deleted. shootFromContext sets it
     firebolt.setDamage(getDamage(spellLevel, entity));
     world.addFreshEntity(firebolt);
+    // Deleted
     super.onCast(world, spellLevel, entity, castSource, playerMagicData);
 }
 
+// Deleted. Becomes the FIRE_TICKS component
 @Override
 public SpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
     return super.getDamageSource(projectile, attacker).setFireTicks(60);
 }
 
+// Deleted. Becomes the DAMAGE component
 private float getDamage(int spellLevel, LivingEntity entity) {
     return getSpellPower(spellLevel, entity) * .5f;
 }
@@ -49,11 +60,16 @@ private float getDamage(int spellLevel, LivingEntity entity) {
 
 ```java
 // 4.0
+
+// New
 @Override
 public void buildContextComponents(CastContext castContext) {
     super.buildContextComponents(castContext);
+    // Replaces getDamage
     castContext.set(SkillcastingComponentTypes.DAMAGE, getSpellPower(castContext) * .5f);
+    // Replaces getSpeed in FireboltProjectile
     castContext.set(SkillcastingComponentTypes.PROJECTILE_SPEED, 1.75f);
+    // Replaces the getDamageSource override
     castContext.set(SkillcastingComponentTypes.FIRE_TICKS, 60);
 }
 
@@ -66,17 +82,20 @@ public List<MutableComponent> getUniqueInfo(CastContext castContext) {
 @Override
 public void onCast(ServerLevel level, CastContext castContext) {
     FireboltProjectile firebolt = new FireboltProjectile(level, castContext.entityOwner());
+    // Replaces the eye height math
     firebolt.setPos(castContext.position());
+    // Replaces shoot and setDamage
     firebolt.shootFromContext(firebolt, castContext);
     level.addFreshEntity(firebolt);
 }
 ```
 
-`shootFromContext` puts the damage, fire ticks, and speed on the projectile for you. The constructor, `getCastType`, and `getDefaultConfig` don't change. Delete `getSpellResource`.
+`shootFromContext` puts the damage, fire ticks, and speed on the projectile for you. The constructor, `getCastType`, and `getDefaultConfig` don't change.
 
 ## Always call `super`
 
-**`AbstractSpell` does its work in these methods. If you override one, call `super` first.** Forgetting it compiles fine and breaks the spell:
+> `AbstractSpell` does its work in the methods below. If you override one, call `super` first. Without it, your addon still compiles but the spell is broken.
+{: .prompt-warning }
 
 | Override | Without `super` |
 | --- | --- |
@@ -109,7 +128,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 `castContext.entityOwner()` is the entity that gets credit for the spell. Don't read a position, a direction, or a target from it, and don't cast it to `LivingEntity`. A spell can come from a dispenser or from a point in the world, where the owner is somewhere else or is null. Use `position()` and `direction()` and the spell works from anywhere.
 
-Passing it along as the owner of a projectile or a damage source is fine. The only spells that should do more with it are the ones that act on the caster's own body, like [self buffs](/porting-4.0/5-spell-archetypes/#self-buff) and [teleports](/porting-4.0/5-spell-archetypes/#teleport).
+Passing it along as the owner of a projectile or a damage source is fine. The only spells that should do more with it are the ones that act on the caster's own body, like [self buffs](/porting-4.0/5-spell-archetypes/#self-buff-spells) and [teleports](/porting-4.0/5-spell-archetypes/#teleport-spells).
 
 ## Registering
 
@@ -162,7 +181,7 @@ Use one of these before you register your own.
 | `getSpellCooldown()` | `provideCooldownTicks(castContext)` |
 | `getCastTime(level)` | `provideCastTimeTicks(castContext)` |
 | `getEffectiveCastTime(level, entity)` | The `CAST_TIME` component |
-| `getRecastCount(level, entity)` | [`provideRecastConfig(castContext)`](/porting-4.0/5-spell-archetypes/#recast) |
+| `getRecastCount(level, entity)` | [`provideRecastConfig(castContext)`](/porting-4.0/5-spell-archetypes/#recast-spells) |
 | `getCastStartSound()` | `provideCastStartSound(castContext)`, returning `Optional<PlayableSound>` |
 | `getCastFinishSound()` | `provideOnCastSound(castContext)`, returning `Optional<PlayableSound>` |
 | `getCastStartAnimation()` | `provideCastStartAnimation(castContext)`. For an `INSTANT` spell, use `provideCastFinishAnimation` |
@@ -179,5 +198,7 @@ Use one of these before you register your own.
 | `getDamageSource(projectile, attacker)` | `getDamageSource(this)` in the projectile |
 
 For the sounds, `PlayableSound.standard(SoundRegistry.FIRE_CAST).toOpt()` plays the same as in 3.x.
+
+Recasts work very differently in 4.0, so the table can't cover them. They have [their own section](/porting-4.0/5-spell-archetypes/#recast-spells) later in the guide.
 
 Next: [Cast data](/porting-4.0/4-cast-data/) if any of your spells used `ICastData`, otherwise [Spell archetypes](/porting-4.0/5-spell-archetypes/)

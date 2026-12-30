@@ -8,14 +8,17 @@ lookup: true
 
 Everything on this page compiles without an error but acts differently from the 3.0 API.
 
+> This list may not be complete. If you find something that should be on it, please mention it in the [Discord](https://discord.gg/TRzEdrndM2).
+{: .prompt-warning }
+
 ## Spells
 
 - Overriding a method without calling `super` can drop the mana cost, spell power, sounds, or animations. [Always call `super`](/porting-4.0/3-spells/#always-call-super)
-- A target spell without `CAST_RANGE` has a range of 0. [Target](/porting-4.0/5-spell-archetypes/#target)
-- A projectile spell without `PROJECTILE_SPEED` shoots at speed 1. [Projectile](/porting-4.0/5-spell-archetypes/#projectile)
+- A target spell without `CAST_RANGE` has a range of 0. [Targeted spells](/porting-4.0/5-spell-archetypes/#targeted-spells)
+- A projectile spell without `PROJECTILE_SPEED` shoots at speed 1. [Projectile spells](/porting-4.0/5-spell-archetypes/#projectile-spells)
 - Mana is taken after `onCast`, not before. [Spells that give or read mana](/porting-4.0/10-magic-data/#spells-that-give-or-read-mana)
-- Later recasts reuse the damage, cast time, and target of the first cast. [Recast](/porting-4.0/5-spell-archetypes/#recast)
-- The cooldown after a recast always starts, even without `super.onRecastFinished`. [Recast](/porting-4.0/5-spell-archetypes/#recast)
+- Later recasts reuse the damage, cast time, and target of the first cast. [Recast spells](/porting-4.0/5-spell-archetypes/#recast-spells)
+- The cooldown after a recast always starts, even without `super.onRecastFinished`. [Recast spells](/porting-4.0/5-spell-archetypes/#recast-spells)
 - An `INSTANT` spell with a custom `provideCastStartAnimation` gets the default animation a tick later. Use `provideCastFinishAnimation`.
 - Cast time, cooldown, and casting move speed are read once, when the cast starts. An effect the spell gives in `onServerCastStart` is too late to change them.
 - `castContext.getXRot()` and `getYRot()` are in radians.
