@@ -6,7 +6,7 @@ pin: true
 ---
 
 ![Loader](https://img.shields.io/badge/Loader-NeoForge-ecebe6?labelColor=B446C6&style=for-the-badge)
-![Available](https://img.shields.io/badge/Available-1.18.2%20%7c%201.19.2%20%7c%201.20.1%20%7c%201.21-ecebe6?labelColor=B446C6&style=for-the-badge)
+![Available](https://img.shields.io/badge/Available-1.18.2%20%7c%201.19.2%20%7c%201.20.1%20%7c%201.21.1-ecebe6?labelColor=B446C6&style=for-the-badge)
 [![Discord](https://img.shields.io/discord/1104430139275743293.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2&style=for-the-badge)](https://discord.gg/TRzEdrndM2)
 [![Patreon](https://shields.io/badge/-Patreon-f86754?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/Iron431)
 
