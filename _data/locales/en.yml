@@ -15,6 +15,7 @@ tabs:
   tags: Tags
   archives: Archives
   about: About
+  porting-4.0: Porting to 4.0
 
 # the text displayed in the search bar & search results
 search:

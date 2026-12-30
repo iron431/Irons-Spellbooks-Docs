@@ -65,7 +65,7 @@
     </li>
     <!-- the real tabs -->
     {% for tab in site.tabs %}
-    <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
+    <li class="nav-item{% if page.url contains tab.url %}{{ " active" }}{% endif %}">
     <a href="{{ tab.url | relative_url }}" class="nav-link">
       <i class="fa-fw {{ tab.icon }} ml-xl-3 mr-xl-3 unloaded"></i>
       {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
@@ -73,6 +73,15 @@
       <span>{{ site.data.locales[site.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
     </a>
     </li> <!-- .nav-item -->
+    {% if tab.url == '/porting-4.0/' %}
+    <li id="porting-pages"{% if page.url contains tab.url %} class="open"{% endif %}>
+      <div>
+        {% for doc in site.porting %}
+        <a href="{{ doc.url | relative_url }}"{% if doc.url == page.url %} class="active"{% endif %}>{% unless doc.lookup %}{{ doc.order }}. {% endunless %}{{ doc.title }}</a>
+        {% endfor %}
+      </div>
+    </li>
+    {% endif %}
     {% endfor %}
 
   </ul> <!-- ul.nav.flex-column -->
@@ -128,3 +137,45 @@
   </div> <!-- .sidebar-bottom -->
 
 </div><!-- #sidebar -->
+<script>
+  (function () {
+    const sidebar = document.getElementById('sidebar');
+    const pages = document.getElementById('porting-pages');
+    const open = pages.classList.contains('open');
+    const previous = JSON.parse(sessionStorage.getItem('sidebar'));
+
+    function showPages(behavior) {
+      sidebar.scrollTo({ top: pages.previousElementSibling.offsetTop, behavior: behavior });
+    }
+
+    window.addEventListener('pagehide', function () {
+      sessionStorage.setItem('sidebar', JSON.stringify({ open: open, scrollTop: sidebar.scrollTop }));
+    });
+
+    if (!previous) {
+      if (open) {
+        showPages('auto');
+      }
+      return;
+    }
+
+    if (previous.open === open) {
+      sidebar.scrollTop = previous.scrollTop;
+      return;
+    }
+
+    pages.classList.toggle('open', previous.open);
+    sidebar.scrollTop = previous.scrollTop;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      pages.offsetHeight; // the slide starts from the previous page's state
+      pages.classList.toggle('open', open);
+
+      if (open) {
+        Promise.all(pages.getAnimations().map((animation) => animation.finished)).then(function () {
+          showPages('smooth');
+        });
+      }
+    });
+  })();
+</script>

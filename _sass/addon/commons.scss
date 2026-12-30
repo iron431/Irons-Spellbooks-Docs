@@ -825,60 +825,30 @@ $sidebar-display: 'sidebar-display';
   }
 
   ul {
-    height: $tab-height * $tab-count;
     margin-bottom: 2rem;
     padding-left: 0;
 
     li {
       width: 100%;
-
-      &:last-child {
-        a {
-          position: relative;
-          left: calc($cursor-width / 2);
-          width: 100%;
-        }
-
-        /* the cursor */
-        &::after {
-          display: table;
-          visibility: hidden;
-          content: '';
-          position: relative;
-          right: 1px;
-          width: $cursor-width;
-          height: $tab-cursor-height;
-          border-radius: 1px;
-          background-color: var(--nav-cursor-color);
-          pointer-events: none;
-        }
-      }
-    } /* li */
-
-    @mixin fix-cursor($top) {
-      top: $top;
-      visibility: visible;
     }
 
-    @for $i from 1 through $tab-count {
-      $offset: $tab-count - $i;
-      $top: (-$offset * $tab-height) +
-        (($tab-height - $tab-cursor-height) * 0.5);
+    .nav-item {
+      position: relative;
 
-      @if $i < $tab-count {
-        > li.active:nth-child(#{$i}),
-        > li.nav-item:nth-child(#{$i}):hover {
-          ~ li:last-child::after {
-            @include fix-cursor($top);
-          }
-        }
-      } @else {
-        > li.active:nth-child(#{$i}):last-child::after,
-        > li.nav-item:nth-child(#{$i}):last-child:hover::after {
-          @include fix-cursor($top);
-        }
+      /* the cursor */
+      &.active::after,
+      &:hover::after {
+        content: '';
+        position: absolute;
+        right: 1px;
+        top: ($tab-height - $tab-cursor-height) * 0.5;
+        width: $cursor-width;
+        height: $tab-cursor-height;
+        border-radius: 1px;
+        background-color: var(--nav-cursor-color);
+        pointer-events: none;
       }
-    } /* @for */
+    }
   } /* ul */
 
   .sidebar-bottom {
@@ -931,12 +901,6 @@ $sidebar-display: 'sidebar-display';
     }
   } /* .sidebar-bottom */
 } /* #sidebar */
-
-@media (hover: hover) {
-  #sidebar ul > li:last-child::after {
-    transition: top 0.5s ease;
-  }
-}
 
 .profile-wrapper {
   margin-top: 2rem;
@@ -1712,12 +1676,6 @@ $sidebar-display: 'sidebar-display';
     ul {
       padding-left: 2.5rem;
 
-      > li:last-child {
-        > a {
-          position: static;
-        }
-      }
-
       .nav-item {
         text-align: left;
 
@@ -1777,3 +1735,52 @@ $sidebar-display: 'sidebar-display';
     } /* .sidebar-bottom */
   } /* #sidebar */
 } /* min-width: 1650px */
+
+#porting-pages {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  list-style: none;
+  text-align: center;
+
+  &.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  > div {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+  }
+
+  a {
+    display: block;
+    padding: 0.2rem 1rem;
+    font-size: 0.85rem;
+
+    &:last-child {
+      padding-bottom: 0.95rem;
+    }
+
+    &.active {
+      color: var(--sidebar-active-color);
+    }
+  }
+}
+
+@media all and (min-width: 1650px) {
+  #sidebar #porting-pages {
+    text-align: left;
+
+    a {
+      padding-left: 4.45rem;
+    }
+  }
+}
+
+.post-content .table-wrapper > table td {
+  white-space: normal;
+}

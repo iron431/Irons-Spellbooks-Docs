@@ -1,0 +1,136 @@
+def classes = [
+        'io.redspace.ironsspellbooks.api.attribute.MagicPercentAttribute': 'net.neoforged.neoforge.common.PercentageAttribute',
+        'io.redspace.ironsspellbooks.api.attribute.MagicRangedAttribute': 'net.minecraft.world.entity.ai.attributes.RangedAttribute',
+        'io.redspace.ironsspellbooks.api.config.DefaultConfig': 'io.redspace.ironsspellbooks.config.spell_config.DefaultConfig',
+        'io.redspace.ironsspellbooks.api.config.ModifyDefaultConfigValuesEvent': 'io.redspace.ironsspellbooks.events.config.ModifyDefaultConfigValuesEvent',
+        'io.redspace.ironsspellbooks.api.config.RegisterConfigParametersEvent': 'io.redspace.ironsspellbooks.events.config.RegisterConfigParametersEvent',
+        'io.redspace.ironsspellbooks.api.config.SpellConfigHolder': 'io.redspace.ironsspellbooks.config.spell_config.SpellConfigHolder',
+        'io.redspace.ironsspellbooks.api.config.SpellConfigManager': 'io.redspace.ironsspellbooks.config.spell_config.SpellConfigManager',
+        'io.redspace.ironsspellbooks.api.config.SpellConfigParameter': 'io.redspace.ironsspellbooks.config.spell_config.SpellConfigParameter',
+        'io.redspace.ironsspellbooks.api.entity.IOminousEntity': 'io.redspace.ironsspellbooks.entity.mobs.IOminousEntity',
+        'io.redspace.ironsspellbooks.api.entity.NoKnockbackProjectile': 'io.redspace.ironsspellbooks.entity.spells.NoKnockbackProjectile',
+        'io.redspace.ironsspellbooks.api.events.ChangeManaEvent': 'io.redspace.ironsspellbooks.events.ChangeManaEvent',
+        'io.redspace.ironsspellbooks.api.events.CounterSpellEvent': 'io.redspace.ironsspellbooks.events.CounterSpellEvent',
+        'io.redspace.ironsspellbooks.api.events.CustomizeScrollModNameEvent': 'io.redspace.ironsspellbooks.events.CustomizeScrollModNameEvent',
+        'io.redspace.ironsspellbooks.api.events.InscribeSpellEvent': 'io.redspace.ironsspellbooks.events.InscribeSpellEvent',
+        'io.redspace.ironsspellbooks.api.events.SpellHealEvent': 'io.redspace.ironsspellbooks.events.SpellHealEvent',
+        'io.redspace.ironsspellbooks.api.events.SpellTeleportEvent': 'io.redspace.ironsspellbooks.events.SpellTeleportEvent',
+        'io.redspace.ironsspellbooks.api.item.UpgradeData': 'io.redspace.ironsspellbooks.data.UpgradeData',
+        'io.redspace.ironsspellbooks.api.item.WaywardCompassData': 'io.redspace.ironsspellbooks.data.WaywardCompassData',
+        'io.redspace.ironsspellbooks.api.item.curios.AffinityData': 'io.redspace.ironsspellbooks.data.AffinityData',
+        'io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem': 'io.redspace.ironsspellbooks.item.ExtendedSwordItem',
+        'io.redspace.ironsspellbooks.api.magic.LearnedSpellData': 'io.redspace.ironsspellbooks.data.LearnedSpellData',
+        'io.redspace.ironsspellbooks.api.magic.MagicData': 'io.redspace.ironsspellbooks.data.MagicData',
+        'io.redspace.ironsspellbooks.api.magic.MagicHelper': 'io.redspace.ironsspellbooks.capabilities.magic.MagicHelper',
+        'io.redspace.ironsspellbooks.api.network.IClientEventEntity': 'io.redspace.ironsspellbooks.entity.mobs.IClientEventEntity',
+        'io.redspace.ironsspellbooks.api.registry.AttributeRegistry': 'io.redspace.ironsspellbooks.registries.AttributeRegistry',
+        'io.redspace.ironsspellbooks.api.registry.SchoolRegistry': 'io.redspace.ironsspellbooks.registries.SchoolRegistry',
+        'io.redspace.ironsspellbooks.api.registry.SpellRegistry': 'io.redspace.ironsspellbooks.registries.SpellRegistry',
+        'io.redspace.ironsspellbooks.api.spells.AbstractSpell': 'io.redspace.ironsspellbooks.spells.AbstractSpell',
+        'io.redspace.ironsspellbooks.api.spells.CastResult': 'io.redspace.skillcasting.cast.CastResult',
+        'io.redspace.ironsspellbooks.api.spells.CastSource': 'io.redspace.skillcasting.cast.CastSource',
+        'io.redspace.ironsspellbooks.api.spells.CastType': 'io.redspace.skillcasting.cast.CastType',
+        'io.redspace.ironsspellbooks.api.spells.SchoolType': 'io.redspace.ironsspellbooks.spells.SchoolType',
+        'io.redspace.ironsspellbooks.api.spells.SpellAnimations': 'io.redspace.ironsspellbooks.spells.SpellAnimations',
+        'io.redspace.ironsspellbooks.api.spells.SpellData': 'io.redspace.skillcasting.skill.SkillData',
+        'io.redspace.ironsspellbooks.api.spells.SpellRarity': 'io.redspace.ironsspellbooks.spells.SpellRarity',
+        'io.redspace.ironsspellbooks.api.spells.SpellSlot': 'io.redspace.skillcasting.container.SkillSlot',
+        'io.redspace.ironsspellbooks.api.util.AnimationHolder': 'io.redspace.skillcasting.animation.AnimationHolder',
+        'io.redspace.ironsspellbooks.api.util.BossbarManager': 'io.redspace.ironsspellbooks.data.BossbarManager',
+        'io.redspace.ironsspellbooks.api.util.CameraShakeData': 'io.redspace.ironsspellbooks.data.CameraShakeData',
+        'io.redspace.ironsspellbooks.api.util.CameraShakeManager': 'io.redspace.ironsspellbooks.data.CameraShakeManager',
+        'io.redspace.ironsspellbooks.api.util.FogManager': 'io.redspace.ironsspellbooks.data.FogManager',
+        'io.redspace.ironsspellbooks.api.util.IMusicHandler': 'io.redspace.ironsspellbooks.data.IMusicHandler',
+        'io.redspace.ironsspellbooks.api.util.MusicManager': 'io.redspace.ironsspellbooks.data.MusicManager',
+        'io.redspace.ironsspellbooks.api.util.RaycastBuilder': 'io.redspace.skillcasting.util.RaycastBuilder',
+        'io.redspace.ironsspellbooks.api.util.Utils': 'io.redspace.ironsspellbooks.util.Utils',
+        'io.redspace.ironsspellbooks.capabilities.magic.CooldownInstance': 'io.redspace.skillcasting.cooldown.CooldownInstance',
+        'io.redspace.ironsspellbooks.capabilities.magic.RecastInstance': 'io.redspace.skillcasting.recast.RecastInstance',
+        'io.redspace.ironsspellbooks.capabilities.magic.RecastResult': 'io.redspace.skillcasting.recast.RecastResult',
+        'io.redspace.ironsspellbooks.capabilities.magic.SummonManager': 'io.redspace.skillcasting.summon.SummonManager',
+        'io.redspace.ironsspellbooks.damage.SpellDamageSource': 'io.redspace.ironsspellbooks.spells.SpellDamageSource',
+        'io.redspace.ironsspellbooks.entity.mobs.IAnimatedAttacker': 'io.redspace.skillcasting.animation.IAnimatedAttacker',
+        'io.redspace.ironsspellbooks.entity.mobs.goals.melee.AttackAnimationData': 'io.redspace.skillcasting.animation.AttackAnimationData',
+        'io.redspace.ironsspellbooks.entity.mobs.goals.melee.AttackKeyframe': 'io.redspace.skillcasting.animation.AttackKeyframe',
+        'io.redspace.ironsspellbooks.entity.spells.root.PreventDismount': 'io.redspace.skillcasting.cast.PreventDismount',
+        'io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay': 'io.redspace.skillcasting.client.overlays.SkillWheelOverlay',
+        'io.redspace.ironsspellbooks.player.ExtendedKeyMapping': 'io.redspace.skillcasting.client.keybinds.ExtendedKeyMapping',
+        'io.redspace.ironsspellbooks.player.KeyMappings': 'io.redspace.skillcasting.client.keybinds.KeyMappings',
+        'io.redspace.ironsspellbooks.render.animation.AnimationHelper': 'io.redspace.skillcasting.client.animation.AnimationHelper',
+]
+
+def wildcardImports = [
+        'io.redspace.ironsspellbooks.api.spells': ['io.redspace.ironsspellbooks.spells', 'io.redspace.skillcasting.cast', 'io.redspace.skillcasting.skill', 'io.redspace.skillcasting.container'],
+        'io.redspace.ironsspellbooks.api.util': ['io.redspace.ironsspellbooks.util', 'io.redspace.ironsspellbooks.data', 'io.redspace.skillcasting.util', 'io.redspace.skillcasting.animation'],
+        'io.redspace.ironsspellbooks.api.magic': ['io.redspace.ironsspellbooks.data'],
+        'io.redspace.ironsspellbooks.api.config': ['io.redspace.ironsspellbooks.config.spell_config', 'io.redspace.ironsspellbooks.events.config'],
+        'io.redspace.ironsspellbooks.api.registry': ['io.redspace.ironsspellbooks.registries'],
+        'io.redspace.ironsspellbooks.api.events': ['io.redspace.ironsspellbooks.events'],
+]
+
+def movedAttributes = 'cooldown_reduction|cast_time_reduction|casting_movespeed|summon_damage'
+
+def portIds = { String text ->
+    text.replaceAll("irons_spellbooks:($movedAttributes)\\b", 'skillcasting:$1')
+}
+
+def portJava = { String text ->
+    classes.each { from, to ->
+        def oldPackage = from[0..<from.lastIndexOf('.')]
+        def oldName = from[from.lastIndexOf('.') + 1..-1]
+        def newName = to[to.lastIndexOf('.') + 1..-1]
+        if (oldName != newName && (text =~ /\b\Q$from\E\b/ || text.contains("import ${oldPackage}.*;"))) {
+            text = text.replaceAll("(?<![.\\w])$oldName\\b", newName)
+        }
+        text = text.replaceAll("\\b\\Q$from\\E\\b", to)
+    }
+    wildcardImports.each { from, to ->
+        text = text.replace("import ${from}.*;", to.collect { "import ${it}.*;" }.join(' '))
+    }
+    text = text.replaceAll(/\bMagicData\.getPlayerMagicData\(/, 'MagicData.get(')
+            .replaceAll(/\bAnimationHolder\.none\(\)/, 'AnimationHolder.stop()')
+
+    def withAttributes = text.replaceAll("\\bAttributeRegistry\\.(${movedAttributes.toUpperCase()})\\b", 'SkillcastingAttributes.$1')
+    if (withAttributes != text) {
+        def lineEnd = text.contains('\r\n') ? '\r\n' : '\n'
+        withAttributes = withAttributes.replaceFirst(/(?m)^import /, "import io.redspace.skillcasting.registry.SkillcastingAttributes;${lineEnd}import ")
+    }
+    withAttributes
+}
+
+allprojects {
+    tasks.register('portTo4') {
+        def source = file('src')
+        doLast {
+            def movedFiles = []
+            source.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+                def isJava = file.name.endsWith('.java')
+                if (!isJava && !(file.name ==~ /.*\.(json|toml|mcfunction)/)) {
+                    return
+                }
+                // keeps every byte the script does not touch
+                def before = file.getText('ISO-8859-1')
+                def after = portIds(before)
+                if (isJava) {
+                    after = portJava(after)
+                }
+                if (after != before) {
+                    file.write(after, 'ISO-8859-1')
+                    println "edited ${source.toPath().relativize(file.toPath())}"
+                }
+                def path = file.path.replace('\\', '/')
+                def newPath = path
+                        .replace('/tags/irons_spellbooks/spells/', '/tags/skillcasting/skills/')
+                        .replace('/irons_spellbooks/tags/entity_type/cant_ricochet.json', '/skillcasting/tags/entity_type/cant_ricochet.json')
+                if (newPath != path) {
+                    movedFiles << [file, new File(newPath)]
+                }
+            }
+            movedFiles.each { from, to ->
+                to.parentFile.mkdirs()
+                java.nio.file.Files.move(from.toPath(), to.toPath())
+                println "moved ${source.toPath().relativize(from.toPath())} to ${source.toPath().relativize(to.toPath())}"
+            }
+        }
+    }
+}

@@ -1,0 +1,227 @@
+---
+title: Spell archetypes
+order: 5
+---
+
+# Spell archetypes
+
+Find the one closest to your spell. Each sample is a built-in spell cut down to the methods that changed.
+
+- [Projectile](#projectile)
+- [Target](#target)
+- [Cone](#cone)
+- [Area](#area)
+- [Recast](#recast)
+- [Self buff](#self-buff)
+- [Heal](#heal)
+- [Teleport](#teleport)
+- [Long casts that tick](#long-casts-that-tick)
+
+## Projectile
+
+The spell itself is [Firebolt](/porting-4.0/3-spells/#firebolt-before-and-after). In your `AbstractMagicProjectile` class:
+
+- Delete `getSpeed()`, and set `PROJECTILE_SPEED` in the spell to the number it returned. Without it the speed is 1.
+- The shooter in the constructor is a `@Nullable Entity`, not a `LivingEntity`.
+- `getImpactSound()` returns an `Optional<PlayableSound>`. Delete `doImpactSound`.
+- `getExplosionRadius()` is `getRadius()`, filled from `CAST_RADIUS`.
+- The damage source is `getDamageSource(this)`.
+
+```java
+@Override
+public Optional<PlayableSound> getImpactSound() {
+    return impactSound(SoundEvents.FIREWORK_ROCKET_BLAST);
+}
+
+@Override
+protected void onHitEntity(EntityHitResult hit) {
+    super.onHitEntity(hit);
+    DamageSources.applyDamage(hit.getEntity(), getDamage(), SpellRegistry.FIREBOLT_SPELL.get().getDamageSource(this));
+    consumeEntityImpact(hit, true);
+}
+```
+
+To shoot in your own direction, such as a spread, use `applyContext` in place of `shootFromContext`:
+
+```java
+projectile.applyContext(castContext);
+projectile.shoot(direction, castContext.getOrDefault(SkillcastingComponentTypes.PROJECTILE_SPEED, 1f));
+```
+
+## Target
+
+Slow. `preCastTargetHelper` moved to `SkillcastingUtils` and stores the target on the context.
+
+```java
+@Override
+public void buildContextComponents(CastContext castContext) {
+    super.buildContextComponents(castContext);
+    castContext.set(SkillcastingComponentTypes.CAST_RANGE, 32f);
+    castContext.set(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, (int) (getSpellPower(castContext) * 20));
+}
+
+@Override
+public boolean checkPreCastConditions(CastContext castContext) {
+    return SkillcastingUtils.preCastTargetHelper(castContext, .35f, true,
+            target -> Allyship.canHurt(castContext.entityOwner(), target));
+}
+
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    LivingEntity target = SkillcastingUtils.getTargetedLivingEntity(level, castContext);
+    if (target != null) {
+        int duration = castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0);
+        target.addEffect(new MobEffectInstance(MobEffectRegistry.SLOWED, duration));
+    }
+}
+```
+
+The helper takes its range from `CAST_RANGE`. If you don't set it, the range is 0 and the spell never finds a target.
+
+`DamageSources.isFriendlyFireBetween(a, b)` is now `!Allyship.canHurt(a, b)`. Mind the `!`.
+
+## Cone
+
+Fire Breath. `AbstractConeProjectile` and `ConePart` are gone: delete the cone entity, its registration, and its renderer. `onCast` runs every 10 ticks, as before, and hits whatever is in the cone.
+
+```java
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    float damage = castContext.getOrDefault(SkillcastingComponentTypes.DAMAGE, 0f);
+    SpellDamageSource source = getDamageSource(castContext, false);
+    for (Entity target : SkillcastingUtils.collectConeTargets(castContext,
+            target -> target.canBeHitByProjectile() && Allyship.canHurt(castContext.entityOwner(), target))) {
+        DamageSources.applyDamage(target, damage, source);
+    }
+}
+```
+
+`CAST_RANGE` is the length of the cone. Particles go in `createClientTicker`, which runs every tick on the client while the spell is being cast:
+
+```java
+@Override
+public Optional<ClientSkillTicker> createClientTicker(CastContext castContext) {
+    return Optional.of((caster, data, activeCast) -> {
+        Vec3 pos = activeCast.context().position(PositionAnchor.CASTING_POSITION_CENTER);
+        Vec3 motion = activeCast.context().direction().scale(.5);
+        caster.level().addParticle(ParticleHelper.FIRE_EMITTER, pos.x, pos.y, pos.z, motion.x, motion.y, motion.z);
+    });
+}
+```
+
+## Area
+
+Blizzard. `AoeEntity` itself barely changed. Nothing is copied from the context for you, so set each value.
+
+```java
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    Vec3 spawn = RaycastBuilder.fromCast(castContext, PositionAnchor.CASTING_POSITION)
+            .checkForBlocks(true)
+            .build()
+            .getLocation();
+    BlizzardAoe aoe = new BlizzardAoe(EntityRegistry.BLIZZARD_AOE.get(), level);
+    aoe.moveTo(Utils.moveToRelativeGroundLevel(level, spawn, 6));
+    aoe.setOwner(castContext.entityOwner());
+    aoe.setRadius(castContext.getOrDefault(SkillcastingComponentTypes.CAST_RADIUS, 0f));
+    aoe.setDuration(castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0));
+    level.addFreshEntity(aoe);
+}
+```
+
+`fromCast` uses `CAST_RANGE` as its distance. In the `AoeEntity`, the damage source is `yourSpell.getDamageSource(level(), this, getOwner())`.
+
+## Recast
+
+Eldritch Blast. Say how many casts and how long the player has for each. Delete everything in `onCast` that made a `RecastInstance` or called `addRecast`.
+
+```java
+@Override
+public Optional<RecastConfig> provideRecastConfig(CastContext castContext) {
+    return Optional.of(new RecastConfig(2 + castContext.getSkillLevel(), 80));
+}
+```
+
+- The count includes the first cast, as in 3.x.
+- To tell the first cast from the later ones: `castContext.getSkillcastingData().recasts().hasRecast(this)` is false on the first.
+- `onRecastFinished(castContext, result)` no longer has to start the cooldown. To skip the cooldown, set `SkillcastingComponentTypes.IGNORE_COOLDOWN` to `Unit.INSTANCE` in there.
+- **Later casts reuse the components of the first cast**: same damage, same cast time, same target. To change one for a later cast, do it in `checkPreCastConditions`. To pick a new target each time, call `castContext.remove(SkillcastingComponentTypes.TARGETED_ENTITIES)` before the target helper.
+
+If your recast stored data of its own, see [Cast data](/porting-4.0/4-cast-data/).
+
+## Self buff
+
+Evasion. This is one of the few spells that needs the caster as a `LivingEntity`.
+
+```java
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    if (castContext.entityOwner() instanceof LivingEntity entity) {
+        entity.addEffect(new MobEffectInstance(MobEffectRegistry.EVASION,
+                castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_DURATION_TICKS, 0),
+                castContext.getOrDefault(SkillcastingComponentTypes.EFFECT_AMPLIFIER, 0),
+                false, false, true));
+    }
+}
+
+@Override
+public AnimationHolder provideCastFinishAnimation(CastContext castContext) {
+    return SpellAnimations.SELF_CAST_ANIMATION;
+}
+```
+
+## Heal
+
+Heal. `SpellHealEvent` takes the spell in place of its school, and other mods can change the amount, so heal by what the event returns.
+
+```java
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    float healAmount = castContext.getOrDefault(SkillcastingComponentTypes.HEALING, 0f);
+    if (castContext.entityOwner() instanceof LivingEntity entity) {
+        SpellHealEvent event = NeoForge.EVENT_BUS.post(new SpellHealEvent(castContext.caster(), entity, healAmount, this));
+        entity.heal(event.getHealAmount());
+    }
+}
+```
+
+To check who a healing spell may target, `Utils.shouldHealEntity(healer, target)` is now `Allyship.canHeal(healer, target)`.
+
+## Teleport
+
+Teleport. `TeleportData` is now `TARGET_POSITION`. It's only set when something chose the destination ahead of time, such as a mob.
+
+```java
+@Override
+public void onCast(ServerLevel level, CastContext castContext) {
+    if (!(castContext.entityOwner() instanceof LivingEntity entity)) {
+        return;
+    }
+    Vec3 dest = castContext.getOrNull(SkillcastingComponentTypes.TARGET_POSITION);
+    if (dest == null) {
+        dest = TeleportSpell.findTeleportLocation(level, entity, castContext.position(), castContext.direction(),
+                castContext.getOrDefault(SkillcastingComponentTypes.TELEPORT_RANGE, 0f));
+    }
+    Utils.handleSpellTeleport(this, entity, dest);
+    entity.resetFallDistance();
+}
+
+@Override
+public void setupAIContext(CastContext castContext, Mob mob) {
+    super.setupAIContext(castContext, mob);
+    TeleportSpell.findMobTeleportDestination(castContext, mob)
+            .ifPresent(dest -> castContext.set(SkillcastingComponentTypes.TARGET_POSITION, dest));
+}
+```
+
+`setupAIContext` replaces the hardcoded teleport handling in `AbstractSpellCastingMob`. Without it, mobs teleport straight at their target.
+
+## Long casts that tick
+
+`onServerCastTick(castContext)` runs every tick of a `LONG` or `CONTINUOUS` cast. The time left moved from `MagicData` to `SkillcastingData`:
+
+```java
+int remaining = castContext.getSkillcastingData().castDurationRemaining(castContext.level().getGameTime());
+```
+
+Next: [Summons](/porting-4.0/6-summons/)
