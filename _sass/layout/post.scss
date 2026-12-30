@@ -248,9 +248,36 @@ h1 + .post-meta {
   position: -webkit-sticky;
   position: sticky;
   top: 4rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - #{$topbar-height} - #{$footer-height} - 3rem); /* 3rem: bottom margin */
   transition: top 0.2s ease-in-out;
   -webkit-animation: fade-up 0.8s;
   animation: fade-up 0.8s;
+
+  #toc {
+    position: relative; /* tocbot scrolls to the offset of the active entry */
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    /* Keep the marker of the active entry on the border */
+    margin-left: -1px;
+    padding-left: 1px;
+
+    > ul > li:first-child {
+      margin-top: 0;
+    }
+
+    /* tocbot scrolls once, before a transition would end */
+    .is-collapsible {
+      transition: none;
+    }
+
+    /* tocbot cuts a section off at 1000px */
+    .is-collapsible:not(.is-collapsed) {
+      max-height: none;
+    }
+  }
 
   ul {
     list-style: none;
@@ -294,7 +321,7 @@ h1 + .post-meta {
       &::before {
         display: inline-block;
         width: 1px;
-        left: -1px;
+        left: 0;
         height: 1.25rem;
         background-color: var(--toc-highlight) !important;
       }
