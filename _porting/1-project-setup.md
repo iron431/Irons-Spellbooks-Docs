@@ -56,14 +56,14 @@ Other addons built for the 3.0 API crash next to 4.0. If you have one as a runti
 [[dependencies.yourmodid]]
     modId = "irons_spellbooks"
     type = "required"
-    versionRange = "[1.21.1-4.0.0,)"
+    versionRange = "[1.21.1-4.0.0,1.21.1-5)"
     ordering = "AFTER"
     side = "BOTH"
 
 [[dependencies.yourmodid]]
     modId = "skillcasting"
     type = "required"
-    versionRange = "[1.21.1-1.0.0,)"
+    versionRange = "[1.21.1-1.0.0,1.21.1-2)"
     ordering = "AFTER"
     side = "BOTH"
 ```

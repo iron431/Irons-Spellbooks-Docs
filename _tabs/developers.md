@@ -47,14 +47,14 @@ Then add both mods to your `neoforge.mods.toml`, with your own mod id in place o
 [[dependencies.examplemod]]
     modId = "irons_spellbooks"
     type = "required"
-    versionRange = "[1.21.1-4.0.0,)"
+    versionRange = "[1.21.1-4.0.0,1.21.1-5)"
     ordering = "AFTER"
     side = "BOTH"
 
 [[dependencies.examplemod]]
     modId = "skillcasting"
     type = "required"
-    versionRange = "[1.21.1-1.0.0,)"
+    versionRange = "[1.21.1-1.0.0,1.21.1-2)"
     ordering = "AFTER"
     side = "BOTH"
 ```
