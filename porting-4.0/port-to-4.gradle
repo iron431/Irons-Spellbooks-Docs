@@ -99,7 +99,7 @@ def portJava = { String text ->
 }
 
 allprojects {
-    tasks.register('portTo4') {
+    tasks.register('portToSkillcasting') {
         def source = file('src')
         doLast {
             def movedFiles = []

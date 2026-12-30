@@ -12,12 +12,12 @@ order: 1
 3. Run it:
 
    ```
-   ./gradlew --init-script port-to-4.gradle portTo4
+   ./gradlew --init-script port-to-4.gradle portToSkillcasting
    ```
 
 4. Look over the results, then delete `port-to-4.gradle`.
 
-The script adds a Gradle task, `portTo4`, that finds and replaces text in the `.java`, `.json`, `.toml`, and `.mcfunction` files under `src`. It doesn't touch your Gradle files or download anything, and it prints the name of every file it edits or moves. These are all the changes it makes:
+The script adds a Gradle task, `portToSkillcasting`, that finds and replaces text in the `.java`, `.json`, `.toml`, and `.mcfunction` files under `src`. It doesn't touch your Gradle files or download anything, and it prints the name of every file it edits or moves. These are all the changes it makes:
 
 - In Java, the full name of each class that moved becomes its 4.0 name, from the list at the top of the script. If the class was renamed too, like `SpellData` to `SkillData`, so are its uses in that file. Wildcard imports of the 3.x packages become imports of the 4.0 packages.
 - In Java, `MagicData.getPlayerMagicData(` becomes `MagicData.get(`, and `AnimationHolder.none()` becomes `AnimationHolder.stop()`.

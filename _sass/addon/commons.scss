@@ -1736,7 +1736,7 @@ $sidebar-display: 'sidebar-display';
   } /* #sidebar */
 } /* min-width: 1650px */
 
-#porting-pages {
+#sidebar .tab-pages {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
@@ -1772,7 +1772,7 @@ $sidebar-display: 'sidebar-display';
 }
 
 @media all and (min-width: 1650px) {
-  #sidebar #porting-pages {
+  #sidebar .tab-pages {
     text-align: left;
 
     a {

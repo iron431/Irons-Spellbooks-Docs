@@ -21,7 +21,7 @@ Many classes and methods were also moved or renamed, and four attributes have ne
 Commit your code, copy [port-to-4.gradle](/porting-4.0/port-to-4.gradle) next to your `gradlew`, and run:
 
 ```
-./gradlew --init-script port-to-4.gradle portTo4
+./gradlew --init-script port-to-4.gradle portToSkillcasting
 ```
 
 The script fixes every `io.redspace.ironsspellbooks.api` import that has a new home. It also fixes attribute ids in JSON and Java strings, which the compiler can't catch. In spell addons it clears about half of the compile errors.

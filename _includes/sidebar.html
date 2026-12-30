@@ -65,8 +65,10 @@
     </a>
     </li>
     <!-- the real tabs -->
+    {% assign page_path = page.url | split: '/' %}
     {% for tab in site.tabs %}
-    <li class="nav-item{% if page.url contains tab.url %}{{ " active" }}{% endif %}">
+    {% assign tab_path = tab.url | split: '/' %}
+    <li class="nav-item{% if page_path[1] == tab_path[1] %}{{ " active" }}{% endif %}">
     <a href="{{ tab.url | relative_url }}" class="nav-link">
       <i class="fa-fw {{ tab.icon }} ml-xl-3 mr-xl-3 unloaded"></i>
       {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
@@ -74,10 +76,15 @@
       <span>{{ site.data.locales[site.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
     </a>
     </li> <!-- .nav-item -->
-    {% if tab.url == '/porting-4.0/' %}
-    <li id="porting-pages"{% if page.url contains tab.url %} class="open"{% endif %}>
+    {% case tab.url %}
+    {% when '/developers/' %}{% assign tab_pages = site.developers %}
+    {% when '/porting-4.0/' %}{% assign tab_pages = site.porting %}
+    {% else %}{% assign tab_pages = nil %}
+    {% endcase %}
+    {% if tab_pages %}
+    <li class="tab-pages{% if page_path[1] == tab_path[1] %} open{% endif %}">
       <div>
-        {% for doc in site.porting %}
+        {% for doc in tab_pages %}
         <a href="{{ doc.url | relative_url }}"{% if doc.url == page.url %} class="active"{% endif %}>{% unless doc.lookup %}{{ doc.order }}. {% endunless %}{{ doc.title }}</a>
         {% endfor %}
       </div>
@@ -141,12 +148,16 @@
 <script>
   (function () {
     const sidebar = document.getElementById('sidebar');
-    const pages = document.getElementById('porting-pages');
-    const open = pages.classList.contains('open');
+    const lists = Array.from(document.querySelectorAll('#sidebar .tab-pages'));
+    const open = lists.findIndex((list) => list.classList.contains('open'));
     const previous = JSON.parse(sessionStorage.getItem('sidebar'));
 
+    function openOnly(index) {
+      lists.forEach((list, i) => list.classList.toggle('open', i === index));
+    }
+
     function showPages(behavior) {
-      sidebar.scrollTo({ top: pages.previousElementSibling.offsetTop, behavior: behavior });
+      sidebar.scrollTo({ top: lists[open].previousElementSibling.offsetTop, behavior: behavior });
     }
 
     window.addEventListener('pagehide', function () {
@@ -154,7 +165,7 @@
     });
 
     if (!previous) {
-      if (open) {
+      if (open !== -1) {
         showPages('auto');
       }
       return;
@@ -165,15 +176,16 @@
       return;
     }
 
-    pages.classList.toggle('open', previous.open);
+    openOnly(previous.open);
     sidebar.scrollTop = previous.scrollTop;
 
     document.addEventListener('DOMContentLoaded', function () {
-      pages.offsetHeight; // the slide starts from the previous page's state
-      pages.classList.toggle('open', open);
+      sidebar.offsetHeight; // the slide starts from the previous page's state
+      openOnly(open);
 
-      if (open) {
-        Promise.all(pages.getAnimations().map((animation) => animation.finished)).then(function () {
+      if (open !== -1) {
+        const slides = lists.flatMap((list) => list.getAnimations());
+        Promise.all(slides.map((animation) => animation.finished)).then(function () {
           showPages('smooth');
         });
       }
