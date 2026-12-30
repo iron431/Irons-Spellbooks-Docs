@@ -79,7 +79,7 @@ public void onCast(ServerLevel level, CastContext castContext) {
 
 The helper takes its range from `CAST_RANGE`. If you don't set it, the range is 0 and the spell never finds a target.
 
-`DamageSources.isFriendlyFireBetween(a, b)` is now `!Allyship.canHurt(a, b)`. Mind the `!`.
+`isFriendlyFireBetween(a, b)` moved from `DamageSources` to `Allyship`. `Allyship.canHurt(a, b)` is its opposite.
 
 ## Cone spells
 

@@ -52,7 +52,7 @@ Methods of `AbstractSpell` are in [Spells](/porting-4.0/3-spells/#method-names),
 | `CastSource.SCROLL`, `SPELLBOOK`, `SWORD` | See [CastSource](/porting-4.0/11-casting-from-code/#castsource) |
 | `CastSource.consumesMana()` | `!castContext.has(SpellcastingComponentTypes.IGNORE_MANA)` |
 | `ComponentRegistry.CASTING_IMPLEMENT` | `SkillcastingDataComponents.CASTING_IMPLEMENT` |
-| `DamageSources.isFriendlyFireBetween(a, b)` | `!Allyship.canHurt(a, b)` |
+| `DamageSources.isFriendlyFireBetween(a, b)` | `Allyship.isFriendlyFireBetween(a, b)` |
 | `MagicData.addMana(amount)` | `addMana(amount, ManaChangeSource.OTHER)` |
 | `MagicData.getPlayerCooldowns()` | `SkillcastingData.get(entity).cooldowns()` |
 | `MagicData.getPlayerRecasts()` | `SkillcastingData.get(entity).recasts()` |
